@@ -1,0 +1,30 @@
+<template>
+	<view>
+		<home-page></home-page>
+	</view>
+</template>
+
+<script>
+	import HomePage from '../home/index.uvue'
+	
+	export default {
+		components: {
+			HomePage
+		},
+		data() {
+			return {
+				title: 'RnB All Day - 清吧小程序'
+			}
+		},
+		onLoad() {
+			// 页面加载
+		},
+		methods: {
+
+		}
+	}
+</script>
+
+<style>
+	/* 移除默认样式，让主页组件完全接管 */
+</style>

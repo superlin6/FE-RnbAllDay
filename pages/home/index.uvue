@@ -1,0 +1,404 @@
+<template>
+	<view class="page-container">
+		<!-- 主页 -->
+		<view class="home-page">
+			<!-- 今日歌单区域 -->
+			<view class="playlist-section">
+				<view class="gradient-overlay"></view>
+				<image class="bg-image" src="https://picsum.photos/id/1076/1200/800" mode="aspectFill"></image>
+				<view class="playlist-content">
+					<text class="playlist-subtitle">今日歌单</text>
+					<text class="playlist-title">RnB Vibes Collection</text>
+					<scroll-view class="song-list" scroll-x="true" show-scrollbar="false">
+						<view class="song-item">
+							<image src="https://picsum.photos/id/1025/200/200" class="song-cover" mode="aspectFill"></image>
+						</view>
+						<view class="song-item">
+							<image src="https://picsum.photos/id/1028/200/200" class="song-cover" mode="aspectFill"></image>
+						</view>
+						<view class="song-item">
+							<image src="https://picsum.photos/id/1074/200/200" class="song-cover" mode="aspectFill"></image>
+						</view>
+						<view class="song-item">
+							<image src="https://picsum.photos/id/1080/200/200" class="song-cover" mode="aspectFill"></image>
+						</view>
+						<view class="song-item">
+							<image src="https://picsum.photos/id/1082/200/200" class="song-cover" mode="aspectFill"></image>
+						</view>
+					</scroll-view>
+				</view>
+			</view>
+
+			<!-- 功能区域 -->
+			<view class="features-section">
+				<text class="section-title">服务功能</text>
+				<view class="features-grid">
+					<!-- 取号功能 -->
+					<view class="feature-card" @click="getTicket">
+						<view class="feature-icon ticket-icon">
+							<text class="iconfont">🎫</text>
+						</view>
+						<text class="feature-title">取号排队</text>
+						<text class="feature-desc">获取您的排队号码</text>
+					</view>
+
+					<!-- 查看排号情况 -->
+					<view class="feature-card" @click="checkQueue">
+						<view class="feature-icon queue-icon">
+							<text class="iconfont">⏰</text>
+						</view>
+						<text class="feature-title">排号情况</text>
+						<text class="feature-desc">查看当前排队进度</text>
+					</view>
+
+					<!-- 预留功能位 -->
+					<view class="feature-card disabled">
+						<view class="feature-icon disabled-icon">
+							<text class="iconfont">🎵</text>
+						</view>
+						<text class="feature-title disabled-text">点歌系统</text>
+						<text class="feature-desc disabled-text">即将上线</text>
+					</view>
+
+					<!-- 预留功能位 -->
+					<view class="feature-card disabled">
+						<view class="feature-icon disabled-icon">
+							<text class="iconfont">🎁</text>
+						</view>
+						<text class="feature-title disabled-text">会员优惠</text>
+						<text class="feature-desc disabled-text">即将上线</text>
+					</view>
+				</view>
+			</view>
+
+			<!-- 推荐区域 -->
+			<view class="recommend-section">
+				<text class="section-title">今日推荐</text>
+				<view class="recommend-card">
+					<image src="https://picsum.photos/id/1082/200/200" class="recommend-image" mode="aspectFill"></image>
+					<view class="recommend-content">
+						<text class="recommend-title">RnB之夜</text>
+						<text class="recommend-desc">今晚8点，特邀DJ现场表演</text>
+						<view class="recommend-button">
+							<text class="button-text">了解详情</text>
+						</view>
+					</view>
+				</view>
+			</view>
+		</view>
+
+		<!-- 底部导航栏 -->
+		<view class="bottom-nav">
+			<view class="nav-item active" @click="switchTab('home')">
+				<text class="nav-icon">🏠</text>
+				<text class="nav-text">首页</text>
+			</view>
+			<view class="nav-item" @click="switchTab('user')">
+				<text class="nav-icon">👤</text>
+				<text class="nav-text">我的</text>
+			</view>
+		</view>
+	</view>
+</template>
+
+<script>
+	export default {
+		data() {
+			return {
+				currentTab: 'home',
+				title: 'RnB All Day - 清吧小程序'
+			}
+		},
+		onLoad() {
+			// 页面加载时的初始化逻辑
+		},
+		methods: {
+			// 取号功能
+			getTicket() {
+				uni.showModal({
+					title: '取号成功',
+					content: '已为您取号：A028\n当前等待人数：5人',
+					showCancel: false
+				});
+			},
+			
+			// 查看排号情况
+			checkQueue() {
+				uni.showModal({
+					title: '排队状态',
+					content: '当前排队状态：\n您的号码：A028\n正在叫号：A023\n等待人数：5人',
+					showCancel: false
+				});
+			},
+			
+			// 切换标签页
+			switchTab(tab) {
+				this.currentTab = tab;
+				if (tab === 'user') {
+					// 跳转到用户页面
+					uni.navigateTo({
+						url: '/pages/user/index'
+					});
+				}
+			}
+		}
+	}
+</script>
+
+<style>
+	/* 页面容器 */
+	.page-container {
+		background-color: #1A1A2E;
+		color: #F5F5F7;
+		min-height: 100vh;
+		display: flex;
+		flex-direction: column;
+	}
+
+	.home-page {
+		flex: 1;
+		overflow-y: auto;
+	}
+
+	/* 今日歌单区域 */
+	.playlist-section {
+		position: relative;
+		height: 320px;
+		overflow: hidden;
+	}
+
+	.gradient-overlay {
+		position: absolute;
+		top: 0;
+		left: 0;
+		right: 0;
+		bottom: 0;
+		background: linear-gradient(to bottom, rgba(138, 43, 226, 0.8), #1A1A2E);
+		z-index: 2;
+	}
+
+	.bg-image {
+		position: absolute;
+		top: 0;
+		left: 0;
+		width: 100%;
+		height: 100%;
+		opacity: 0.5;
+		z-index: 1;
+	}
+
+	.playlist-content {
+		position: relative;
+		height: 100%;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: 48rpx;
+		z-index: 3;
+	}
+
+	.playlist-subtitle {
+		font-size: 32rpx;
+		font-weight: 500;
+		color: rgba(245, 245, 247, 0.8);
+		margin-bottom: 16rpx;
+	}
+
+	.playlist-title {
+		font-size: 48rpx;
+		font-weight: bold;
+		text-shadow: 0 4rpx 8rpx rgba(0,0,0,0.3);
+		margin-bottom: 32rpx;
+	}
+
+	.song-list {
+		display: flex;
+		white-space: nowrap;
+		padding-bottom: 16rpx;
+	}
+
+	.song-item {
+		flex-shrink: 0;
+		width: 160rpx;
+		height: 160rpx;
+		margin-right: 24rpx;
+		border-radius: 16rpx;
+		overflow: hidden;
+		border: 4rpx solid rgba(255, 255, 255, 0.2);
+		box-shadow: 0 8rpx 16rpx rgba(0,0,0,0.3);
+	}
+
+	.song-cover {
+		width: 100%;
+		height: 100%;
+	}
+
+	/* 功能区域 */
+	.features-section {
+		padding: 48rpx;
+	}
+
+	.section-title {
+		font-size: 40rpx;
+		font-weight: bold;
+		color: rgba(245, 245, 247, 0.9);
+		margin-bottom: 48rpx;
+	}
+
+	.features-grid {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 48rpx;
+	}
+
+	.feature-card {
+		background: linear-gradient(135deg, rgba(138, 43, 226, 0.2), rgba(255, 107, 139, 0.2));
+		border-radius: 32rpx;
+		padding: 48rpx;
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		justify-content: center;
+		transition: all 0.3s ease;
+		border: 2rpx solid rgba(255, 255, 255, 0.1);
+	}
+
+	.feature-card:active {
+		transform: scale(0.95);
+	}
+
+	.feature-card.disabled {
+		background: rgba(26, 26, 46, 0.5);
+		border: 2rpx dashed rgba(255, 255, 255, 0.2);
+		opacity: 0.5;
+	}
+
+	.feature-icon {
+		width: 128rpx;
+		height: 128rpx;
+		border-radius: 50%;
+		display: flex;
+		align-items: center;
+		justify-content: center;
+		margin-bottom: 32rpx;
+		font-size: 48rpx;
+	}
+
+	.ticket-icon {
+		background-color: rgba(138, 43, 226, 0.3);
+	}
+
+	.queue-icon {
+		background-color: rgba(255, 107, 139, 0.3);
+	}
+
+	.disabled-icon {
+		background-color: rgba(255, 255, 255, 0.1);
+	}
+
+	.feature-title {
+		font-size: 36rpx;
+		font-weight: 600;
+		margin-bottom: 8rpx;
+	}
+
+	.feature-desc {
+		font-size: 28rpx;
+		color: rgba(245, 245, 247, 0.6);
+		text-align: center;
+	}
+
+	.disabled-text {
+		color: rgba(245, 245, 247, 0.4);
+	}
+
+	/* 推荐区域 */
+	.recommend-section {
+		padding: 48rpx;
+		padding-top: 0;
+	}
+
+	.recommend-card {
+		background: linear-gradient(to right, rgba(138, 43, 226, 0.3), rgba(255, 107, 139, 0.3));
+		border-radius: 32rpx;
+		height: 320rpx;
+		display: flex;
+		align-items: center;
+		padding: 48rpx;
+		overflow: hidden;
+	}
+
+	.recommend-image {
+		width: 160rpx;
+		height: 160rpx;
+		border-radius: 16rpx;
+		flex-shrink: 0;
+		margin-right: 32rpx;
+	}
+
+	.recommend-content {
+		flex: 1;
+	}
+
+	.recommend-title {
+		font-size: 36rpx;
+		font-weight: bold;
+		margin-bottom: 8rpx;
+	}
+
+	.recommend-desc {
+		font-size: 28rpx;
+		color: rgba(245, 245, 247, 0.8);
+		margin-bottom: 24rpx;
+	}
+
+	.recommend-button {
+		background-color: #F5F5F7;
+		color: #8A2BE2;
+		padding: 8rpx 24rpx;
+		border-radius: 48rpx;
+		display: inline-block;
+		width: fit-content;
+	}
+
+	.button-text {
+		font-size: 28rpx;
+		font-weight: 500;
+		color: #8A2BE2;
+	}
+
+	/* 底部导航栏 */
+	.bottom-nav {
+		position: fixed;
+		bottom: 0;
+		left: 0;
+		right: 0;
+		background-color: rgba(26, 26, 46, 0.8);
+		backdrop-filter: blur(8px);
+		border-top: 2rpx solid rgba(255, 255, 255, 0.1);
+		padding: 16rpx 48rpx;
+		display: flex;
+		justify-content: space-around;
+		z-index: 1000;
+	}
+
+	.nav-item {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		color: rgba(245, 245, 247, 0.6);
+	}
+
+	.nav-item.active {
+		color: #8A2BE2;
+	}
+
+	.nav-icon {
+		font-size: 40rpx;
+		margin-bottom: 8rpx;
+	}
+
+	.nav-text {
+		font-size: 24rpx;
+	}
+</style>
